@@ -152,7 +152,7 @@ for rowIndex = 2
     % Find unique values in the row
     uniqueValues = unique(rowData);
 
-    for i = [2 3 4 5 numReporters]% 2:numReporters; don't further process final numbers of fibroblasts or myofibroblasts
+    for i = [2 3 4 numReporters]% 2:numReporters; don't further process final numbers of myofibroblasts
         ReporterNumber = i;
         for k = 1:length(uniqueValues)
             figure(1+(i-1))
@@ -668,7 +668,7 @@ fig = gcf;
 %figname = 'test';
 exportgraphics(fig,strcat(figname, '.png'),'Resolution',600, 'ContentType', 'vector')
 
-for i = [2 3 4 5 numReporters]% 2:numReporters; don't further process final numbers of fibroblasts or myofibroblasts
+for i = [2 3 4 numReporters]% 2:numReporters; don't further process final numbers of fibroblasts or myofibroblasts
     figure(1+(i-1))
     hold on
 
