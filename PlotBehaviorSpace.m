@@ -124,7 +124,6 @@ for p = 1:length(plotOrder)
     % end
     xlabel('Time (weeks)');
     ylabel(ReporterLabels{i-1})
-
 end
 
 % 
@@ -153,7 +152,7 @@ for rowIndex = 2
     % Find unique values in the row
     uniqueValues = unique(rowData);
 
-    for i = [2 3 numReporters]% 2:numReporters; don't further process final numbers of fibroblasts or myofibroblasts
+    for i = [2 3 4 5 numReporters]% 2:numReporters; don't further process final numbers of fibroblasts or myofibroblasts
         ReporterNumber = i;
         for k = 1:length(uniqueValues)
             figure(1+(i-1))
@@ -189,6 +188,8 @@ for rowIndex = 2
             ylabel(ReporterLabels{i-1})
             %title(string(RunParams{rowIndex,1})+ ' = ' + num2str(uniqueValues(k)))
             hold off
+
+
             % if i == 2
             %     figure(5)
             %     subplot(length(ResultsPath),length(uniqueValues),(z-1)*length(uniqueValues) + k);
@@ -326,7 +327,8 @@ for rowIndex = 2
             %title(string(RunParams{rowIndex,1})+ ' = ' + num2str(uniqueValues(k)))
 
             errorbar(x,y,barError,'k', 'linestyle', 'none')
-            
+
+
             if i == 6
                 yRange = [0 11566];
                 ylim(yRange)%determined later as the max over all panels
@@ -666,7 +668,7 @@ fig = gcf;
 %figname = 'test';
 exportgraphics(fig,strcat(figname, '.png'),'Resolution',600, 'ContentType', 'vector')
 
-for i = [2 3 numReporters]% 2:numReporters; don't further process final numbers of fibroblasts or myofibroblasts
+for i = [2 3 4 5 numReporters]% 2:numReporters; don't further process final numbers of fibroblasts or myofibroblasts
     figure(1+(i-1))
     hold on
 
@@ -699,6 +701,15 @@ for i = [2 3 numReporters]% 2:numReporters; don't further process final numbers 
             ylim(allAxes(k), yLimitsPanel);
         end
     end
+    if i == 4
+        yLimitsPanel =[0 8];
+
+        % Apply same limits to all panels
+        for k = 1:length(allAxes)
+            ylim(allAxes(k), yLimitsPanel);
+        end
+    end
+             
     if i == 6 
         % Get Y-limits from the 3rd panel
         yLimitsPanel = 0;
@@ -823,6 +834,15 @@ for i = [2 3 numReporters]% 2:numReporters; don't further process final numbers 
         % Apply same limits to all panels
         for k = 1:length(allAxes)
             ylim(allAxes(k), yLimitsPanel);
+        end
+    end
+    if i == 4
+        yLimitsPanel = [0 8];
+
+        % Apply same limits to all panels
+        for k = 1:length(allAxes)
+            ylim(allAxes(k), yLimitsPanel);
+            yticks(allAxes(k),0:2:8)
         end
     end
     if i == 6 
